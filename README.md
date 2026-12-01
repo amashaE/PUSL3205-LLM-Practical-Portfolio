@@ -1,63 +1,38 @@
 # PUSL 3205 – Large Language Models and Generative AI
 ## Practical Assessment Portfolio
 
-Welcome to my practical assessment portfolio for **PUSL 3205 – Large Language Models and Generative AI**.
+This repository contains the practical work completed for the **PUSL 3205 – Large Language Models and Generative AI** module.
 
-This repository contains the work completed across six practical lab sheets, covering traditional machine learning, real-world applications of LLMs, Transformer architecture, parameter-efficient fine-tuning, Retrieval-Augmented Generation (RAG), and AI agents.
+The portfolio demonstrates practical experience with traditional machine learning, transformer architectures, LLM fine-tuning, Retrieval-Augmented Generation (RAG), hybrid information retrieval, and AI agents capable of using external tools.
 
-The practicals provided hands-on experience in developing, experimenting with, evaluating, and integrating machine-learning models and Large Language Models using Python and various AI frameworks.
-
----
-
-## Table of Contents
-
-1. [Portfolio Overview](#portfolio-overview)
-2. [Lab Sheets](#lab-sheets)
-3. [Technologies and Tools](#technologies-and-tools)
-4. [Key Learning Outcomes](#key-learning-outcomes)
-5. [Development Environment](#development-environment)
-6. [Repository Structure](#repository-structure)
+The practicals were completed using Python, Google Colab, local LLM environments, and relevant machine learning and generative AI frameworks.
 
 ---
 
-## Portfolio Overview
-
-| Lab | Practical | Main Focus |
-|---|---|---|
-| 01 | Sentiment Analysis Using Traditional Machine Learning | Text preprocessing, Bag of Words and classification |
-| 02 | AI in Everyday Challenges | LLM-based product design and responsible AI |
-| 03 | Tiny Transformer Language Model | Transformer implementation and language modelling |
-| 04 | Fine-Tuning an LLM using LoRA/QLoRA | Parameter-efficient fine-tuning |
-| 05 | Hybrid Retrieval and Reranking for a University RAG Assistant | Hybrid information retrieval and RAG evaluation |
-| 06 | Building AI Agents with Multiple Tools | Tool calling, persistent memory, RAG and API integration |
-
----
-
-## Lab Sheets
+## Practical Labs
 
 ### Lab Sheet 01 – Sentiment Analysis Using Traditional Machine Learning
 
-**Objective:** Develop a sentiment classification system to identify positive and negative reviews using traditional machine-learning algorithms.
+**Objective:** Explore traditional machine learning approaches for classifying text sentiment.
 
 **Implementation:**
-- Combined Amazon, IMDb and Yelp review datasets.
-- Performed text preprocessing, including lowercasing, punctuation removal and whitespace cleaning.
-- Explored frequent words in positive and negative reviews.
-- Applied Bag of Words (BoW) using Scikit-learn's `CountVectorizer`.
-- Trained Logistic Regression and Support Vector Machine (SVM) classifiers.
-- Evaluated model performance using accuracy, precision, recall, F1-score and confusion matrices.
-- Tested the trained models using new review sentences.
+- Used the UCI Sentiment Labelled Sentences dataset containing Amazon, IMDb, and Yelp reviews.
+- Combined 2,748 labelled reviews for analysis.
+- Performed text preprocessing, including lowercasing, punctuation removal, and whitespace cleaning.
+- Explored frequent positive and negative words.
+- Applied Bag-of-Words feature extraction using `CountVectorizer`.
+- Trained and evaluated Logistic Regression and Linear Support Vector Machine (SVM) classifiers.
 
-**Dataset:** UCI Sentiment Labelled Sentences Dataset – 2,748 reviews.
+**Results:**
 
-**Experimental Results:**
-
-| Model | Accuracy | F1-score |
+| Metric | Logistic Regression | Linear SVM |
 |---|---:|---:|
-| Logistic Regression | 82.18% | 82.17% |
-| SVM | 81.82% | 81.82% |
+| Accuracy | 82.18% | 81.82% |
+| Precision | 82.27% | 81.84% |
+| Recall | 82.18% | 81.82% |
+| F1-score | 82.17% | 81.82% |
 
-**Key Learning:** Text preprocessing, feature extraction, supervised classification and model evaluation.
+**Key learning:** Understood the traditional text classification pipeline, including preprocessing, feature extraction, model training, and evaluation.
 
 [View Lab Sheet 01](./Lab-01-Sentiment-Analysis/)
 
@@ -65,170 +40,112 @@ The practicals provided hands-on experience in developing, experimenting with, e
 
 ### Lab Sheet 02 – AI in Everyday Challenges
 
-**Project:** NextUp AI – An LLM-Powered Student Planner
+**Group Project:** Group 5 – The Busy Student
 
-**Group:** Group 5 – The Busy Student
+**Project:** NextUp AI – An AI-Powered Student Planner
 
-**Objective:** Explore how Large Language Models can address everyday challenges through the design of an AI-powered product.
+**Objective:** Identify an everyday challenge and propose a practical solution using Large Language Models.
 
-**Problem Addressed:**
+**Proposed solution:**
 
-University students often struggle to balance lectures, assignments, group projects, study sessions, extracurricular activities and personal commitments.
+NextUp AI is a proposed intelligent student-planning assistant designed to help university students manage academic responsibilities and personal activities.
 
-**Proposed Solution:**
+**Key features:**
+- Organising academic tasks and deadlines.
+- Generating structured weekly study schedules.
+- Managing assignments and group-project responsibilities.
+- Supporting balanced time management.
+- Using LLM capabilities to convert academic information into actionable tasks.
 
-NextUp AI is a proposed student-planning product that uses LLM capabilities to transform academic information into manageable tasks and balanced weekly schedules.
+**Project deliverables:**
+- Activity outcomes document.
+- Resource-efficient AI document.
+- Discussion summary.
+- Four application mockups.
+- System workflow diagram.
 
-**Main Work Completed:**
-- Identified a real-world student time-management problem.
-- Developed a product concept and identified its target users.
-- Proposed key features and potential LLM applications.
-- Designed the system workflow.
-- Created four application screen mock-ups and a system flowchart.
-- Explored resource-efficient AI design to reduce unnecessary LLM processing and energy consumption.
-- Documented product-design decisions and their rationale.
+**Key learning:** Explored how LLMs can support everyday problem-solving, product design, user requirements, and responsible AI development.
 
-**Project Deliverables:**
-- Activity Outcomes
-- Resource-Efficient AI Design
-- Discussion Summary
-- Prototype Gallery
+*Note: This practical presents a proposed product concept and design rather than a fully implemented application.*
 
-**Key Learning:** Applying LLM concepts to real-world problems, product design, workflow planning and responsible AI considerations.
-
-[View Lab Sheet 02](./Lab-02-NextUp-AI/)
+[View Lab Sheet 02](./Lab-02-AI%20in%20everyday%20challenges/)
 
 ---
 
-### Lab Sheet 03 – Tiny Transformer Language Model
+### Lab Sheet 03 – Developing a Tiny Transformer Language Model
 
-**Objective:** Implement and train a small character-level Transformer language model using PyTorch.
-
-**Dataset:** [TinyStories – Hugging Face](https://huggingface.co/datasets/roneneldan/TinyStories)
-
-A subset of 5,000 training stories was used for the experiment.
+**Objective:** Understand transformer architecture and implement a small language model for text generation.
 
 **Implementation:**
-- Loaded and preprocessed the TinyStories dataset.
-- Applied character-level tokenization.
-- Prepared input and target sequences for next-character prediction.
-- Implemented token and positional embeddings.
-- Built masked multi-head self-attention and feed-forward layers.
-- Incorporated residual connections, layer normalization and dropout.
-- Trained the model using cross-entropy loss and backpropagation.
-- Generated text using different starting prompts.
-- Compared baseline and smaller Transformer configurations.
+- Used the TinyStories dataset, selecting 5,000 training stories.
+- Implemented character-level tokenisation.
+- Developed a decoder-only transformer architecture using PyTorch.
+- Implemented token and positional embeddings, masked multi-head self-attention, feed-forward networks, residual connections, and layer normalisation.
+- Trained the model for next-character prediction.
+- Generated short stories using different text prompts.
+- Compared the baseline model with a smaller architecture.
 
-**Baseline Model Configuration:**
+**Model comparison:**
 
-| Parameter | Value |
-|---|---:|
-| Embedding dimension | 128 |
-| Attention heads | 4 |
-| Transformer layers | 4 |
-| Block size | 128 |
-| Trainable parameters | 821,248 |
-| Training epochs | 5 |
-
-**Experimental Results:**
-
-| Model | Parameters | Validation Loss | Perplexity |
+| Configuration | Parameters | Validation Loss | Perplexity |
 |---|---:|---:|---:|
-| Baseline Transformer | 821,248 | 1.1284 | 3.09 |
-| Smaller Transformer | 424,704 | 1.1994 | 3.32 |
+| Baseline (4 layers, 4 heads) | 821,248 | 1.1284 | 3.09 |
+| Smaller (2 layers, 2 heads) | 424,704 | 1.1994 | 3.32 |
 
-The baseline model achieved better validation performance, while the smaller model required fewer parameters.
+**Key learning:** Gained practical understanding of transformer components, autoregressive language modelling, model training, perplexity, and text generation.
 
-Generated stories demonstrated that the model learned basic language patterns, although grammatical errors, repetition and incoherent phrases remained.
+The generated stories demonstrated basic language patterns but also contained repetition and coherence limitations due to the model's small size and limited training.
 
-**Key Learning:** Transformer architecture, self-attention, character-level language modelling, PyTorch training and evaluation using validation loss and perplexity.
-
-[View Lab Sheet 03](./Lab-03-Tiny-Transformer/)
+[View Lab Sheet 03](./Lab-03-Developing%20a%20Tiny%20Transformer%20Language%20Model/)
 
 ---
 
-### Lab Sheet 04 – Fine-Tuning an LLM using LoRA/QLoRA
+### Lab Sheet 04 – Fine-Tuning an LLM Using LoRA/QLoRA
 
-**Objective:** Fine-tune a pretrained instruction-following language model for a specific domain using parameter-efficient fine-tuning techniques.
-
-**Project:** TechNova Computers – Domain-Specific Customer Support Assistant
-
-**Base Model:** Qwen2.5-0.5B-Instruct
+**Objective:** Adapt a pre-trained language model to a specific domain using parameter-efficient fine-tuning.
 
 **Implementation:**
-- Loaded a pretrained instruction-tuned language model.
-- Created a custom dataset containing 32 question-and-answer pairs about a fictional computer shop.
-- Configured 4-bit NF4 quantization using BitsAndBytes.
-- Applied LoRA adapters to selected model layers.
-- Fine-tuned the model using Hugging Face PEFT and TRL's `SFTTrainer`.
-- Compared the original and fine-tuned model responses.
-- Evaluated training and evaluation loss.
+- Selected Qwen2.5-0.5B-Instruct as the base model.
+- Developed a fictional TechNova Computers customer-support dataset containing 32 question-and-answer pairs.
+- Used 4-bit NF4 quantisation with QLoRA.
+- Applied LoRA adapters to fine-tune the model.
+- Used Hugging Face Transformers, PEFT, TRL, and BitsAndBytes.
+- Trained the model for six epochs using a Google Colab NVIDIA Tesla T4 GPU.
 
-**Environment:**
+**Training details:**
+- Total model parameters: 323,917,696.
+- Trainable parameters: 8,798,208.
+- Trainable parameter percentage: approximately 2.72%.
+- Training samples: 25.
+- Evaluation samples: 7.
 
-| Component | Configuration |
-|---|---|
-| Platform | Google Colab |
-| GPU | NVIDIA Tesla T4 |
-| Quantization | 4-bit NF4 |
-| Compute precision | FP16 |
-| Fine-tuning method | QLoRA |
+**Evaluation observations:**
 
-**Training Results:**
+The lowest evaluation loss was achieved at epoch 2 (0.5336). Evaluation loss increased in subsequent epochs, suggesting possible overfitting.
 
-- Trainable parameters: 8,798,208
-- Percentage of parameters reported as trainable: approximately 2.7162%
-- Training epochs: 6
-- Lowest evaluation loss: 0.5336 at epoch 3
+The fine-tuned model produced relevant customer-support responses in some cases but also demonstrated factual inconsistencies. The small, fictional dataset limited its ability to generalise.
 
-Training loss generally decreased, but evaluation loss increased after epoch 2. This suggested possible overfitting.
+**Key learning:** Understood parameter-efficient fine-tuning, quantisation, LoRA adapters, training evaluation, and the limitations of fine-tuning with small datasets.
 
-The experiment also demonstrated that fine-tuning does not automatically guarantee factual accuracy or reliable generalisation, particularly when using a small training dataset.
-
-**Key Learning:** Pretrained LLM configuration, quantization, LoRA adapters, QLoRA fine-tuning and model evaluation.
-
-[View Lab Sheet 04](./Lab-04-QLoRA-Fine-Tuning/)
+[View Lab Sheet 04](./Lab-04-Fine-Tuning%20an%20LLM%20using%20LoRA/)
 
 ---
 
 ### Lab Sheet 05 – Hybrid Retrieval and Reranking for a University RAG Assistant
 
-**Objective:** Enhance a Retrieval-Augmented Generation system by combining keyword-based and semantic retrieval with ranking and reranking techniques.
-
-**Project:** University AI Assistant
+**Objective:** Develop and evaluate a Retrieval-Augmented Generation system using hybrid information retrieval and reranking.
 
 **Implementation:**
-- Developed a baseline vector-based RAG system.
-- Implemented BM25 keyword retrieval.
-- Combined BM25 and dense vector retrieval.
-- Applied Reciprocal Rank Fusion (RRF) to combine retrieval rankings.
-- Used Cross-Encoder reranking to reorder retrieved document chunks.
-- Integrated the retrieval pipeline with an LLM for answer generation.
-- Experimentally compared the hybrid system with the baseline system.
+- Developed a university-document RAG assistant using PDF documents.
+- Implemented dense vector retrieval using ChromaDB and Qwen3 Embedding 0.6B.
+- Implemented keyword-based retrieval using BM25.
+- Combined retrieval rankings using Reciprocal Rank Fusion (RRF).
+- Applied a Cross-Encoder for reranking retrieved documents.
+- Used Llama 3.2 3B through Ollama for answer generation.
+- Compared baseline retrieval with hybrid retrieval.
+- Evaluated retrieval performance and answer correctness using 12 questions.
 
-**Technologies:**
-
-- Python 3.12
-- Streamlit
-- LangChain
-- ChromaDB
-- Qwen3 Embedding 0.6B
-- BM25 (`rank-bm25`)
-- Cross-Encoder
-- Ollama
-- Llama 3.2 3B
-
-**Evaluation Methodology:**
-
-The systems were evaluated using 12 questions based on university documents.
-
-Metrics included:
-- Recall@5
-- Mean Reciprocal Rank (MRR)
-- Human-assessed answer correctness
-- Retrieval and reranking latency
-
-**Experimental Results:**
+**Evaluation results:**
 
 | Metric | Baseline | Hybrid |
 |---|---:|---:|
@@ -236,162 +153,81 @@ Metrics included:
 | MRR before reranking | 0.667 | 0.715 |
 | Recall@5 after reranking | 1.000 | 0.917 |
 | MRR after reranking | 0.750 | 0.725 |
-| Average total retrieval and reranking latency | 1.126 s | 1.099 s |
-| Answer correctness | 58.3% | 58.3% |
+| Average retrieval latency | 0.347 s | 0.464 s |
+| Average reranking latency | 0.780 s | 0.635 s |
+| Average total latency | 1.126 s | 1.099 s |
+| Answer correctness | 7/12 (58.3%) | 7/12 (58.3%) |
 
-**Observations:**
+**Key findings:**
 
-The hybrid approach achieved a higher MRR before reranking, indicating improved initial ranking performance in this experiment. However, the baseline system performed better on Recall@5 and MRR after reranking.
+Hybrid retrieval improved MRR before reranking and reduced average reranking latency. However, the baseline achieved better Recall@5 and MRR after reranking. Both approaches achieved the same answer correctness.
 
-Both systems achieved the same answer correctness score. Therefore, the experiment did not establish an overall improvement in answer correctness through hybrid retrieval.
+Therefore, the evaluation did not demonstrate an overall improvement in answer correctness from hybrid retrieval.
 
-**Key Learning:** RAG architecture, semantic and keyword retrieval, Reciprocal Rank Fusion, Cross-Encoder reranking and experimental evaluation of retrieval systems.
+**Key learning:** Developed an understanding of RAG pipelines, dense and sparse retrieval, ranking fusion, Cross-Encoder reranking, and retrieval evaluation.
 
-[View Lab Sheet 05](./Lab-05-Hybrid-RAG/)
+[View Lab Sheet 05](./Lab-05-RAG%20architecture/)
 
 ---
 
-### Lab Sheet 06 – Building AI Agents with Multiple Tools
+### Lab Sheet 06 – Building a Tool-Using AI Agent with Ollama
 
-**Objective:** Develop AI agents capable of interacting with tools, maintaining persistent memory, retrieving external knowledge and performing tasks through APIs.
+**Objective:** Develop AI agents capable of interacting with tools, retaining information, retrieving knowledge, and performing external actions.
 
-**LLM:** Llama 3.2 3B using Ollama
+This practical consisted of four components.
 
-This practical consists of four main parts.
+**Part A – Calculator Agent with Multiple Tools**
+- Developed a calculator agent using a local LLM.
+- Integrated six tools, including calculator, date and time, notepad, file search, file creation, and system information.
+- Implemented tool calling using LangChain's `bind_tools()` and an agent execution loop.
+- Tested tool selection and execution.
 
-#### Part A – Calculator Agent with Multiple Tools
+**Part B – AI Agent with Persistent Memory**
+- Implemented persistent memory using SQLite.
+- Developed functionality to store and retrieve information across sessions.
+- Verified that stored information remained available after restarting the application.
 
-Developed an AI agent using LangChain tool calling and Ollama.
+**Part C – RAG Agent**
+- Integrated the existing university-document ChromaDB collection from Lab Sheet 05.
+- Implemented RAG Search, Memory Search, and Calculator tools.
+- Used a local LLM to generate responses based on retrieved university information.
+- Tested the connection and retrieval functionality.
 
-Implemented six tools:
+**Part D – Google Calendar AI Agent**
+- Integrated the Google Calendar API using OAuth 2.0.
+- Implemented tools to check the day's schedule and create calendar events.
+- Configured the Asia/Colombo timezone.
+- Successfully tested calendar event creation and schedule retrieval.
 
-- Calculator
-- Date and Time
-- Notepad
-- File Search
-- File Creation
-- System Information
+**Technologies:** Python, Ollama, Llama 3.2 3B, Qwen3 Embedding 0.6B, LangChain, ChromaDB, SQLite, and Google Calendar API.
 
-The agent interprets natural-language instructions, selects an appropriate tool, executes the operation and returns the result.
+**Key learning:** Explored AI agent architecture, tool calling, persistent memory, RAG integration, API integration, and practical automation.
 
-#### Part B – AI Agent with Persistent Memory
-
-Developed an agent using SQLite to store and retrieve information across different interactions.
-
-Implemented:
-- Persistent information storage.
-- Memory search and retrieval.
-- Information access after application restart.
-- Integration with the calculator tool.
-
-#### Part C – Retrieval-Augmented Generation (RAG) Agent
-
-Integrated a RAG system with an AI agent using the existing university knowledge base developed in Lab Sheet 05.
-
-Implemented tools:
-- RAG Search
-- Memory Search
-- Calculator
-
-The agent retrieves relevant university information from ChromaDB and uses the retrieved context to generate responses.
-
-#### Part D – Google Calendar AI Agent
-
-Integrated Google Calendar API with an AI agent using OAuth 2.0 authentication.
-
-Implemented tools:
-- Check Today's Schedule
-- Create Calendar Event
-
-The agent can interpret natural-language calendar instructions, retrieve daily events and create calendar events using the Asia/Colombo time zone.
-
-**Technologies:**
-
-- Python 3.12
-- Ollama
-- Llama 3.2 3B
-- Qwen3 Embedding 0.6B
-- LangChain
-- ChromaDB
-- SQLite
-- Google Calendar API
-- Google OAuth 2.0
-
-**Key Learning:** LLM tool calling, agent execution workflows, persistent memory, RAG integration and external API interaction.
-
-[View Lab Sheet 06](./Lab-06-AI-Agents/)
+[View Lab Sheet 06](./Lab-06-Building%20a%20Tool-Using%20AI%20Agent%20with%20Ollama/)
 
 ---
 
 ## Technologies and Tools
 
-The practicals introduced and applied a range of programming languages, frameworks, libraries and AI tools.
-
 | Category | Technologies |
 |---|---|
-| Programming Language | Python |
-| Development Environment | Google Colab, Local Python Environment |
-| Data Processing | Pandas, NumPy |
-| Data Visualization | Matplotlib, Seaborn |
-| Traditional Machine Learning | Scikit-learn |
-| Natural Language Processing | NLTK |
-| Deep Learning | PyTorch |
-| Dataset Management | Hugging Face Datasets |
-| LLM Fine-Tuning | Transformers, PEFT, TRL, BitsAndBytes |
-| Language Models | Qwen2.5, Llama 3.2 |
-| Embeddings | Qwen3 Embedding |
-| LLM Runtime | Ollama |
-| RAG and Agent Framework | LangChain |
-| Vector Database | ChromaDB |
-| Keyword Retrieval | BM25 |
-| Ranking and Reranking | Reciprocal Rank Fusion, Cross-Encoder |
-| Persistent Storage | SQLite |
-| Web Application | Streamlit |
-| External API Integration | Google Calendar API, OAuth 2.0 |
-| Version Control | Git and GitHub |
-
----
-
-## Key Learning Outcomes
-
-Across the six practicals, I gained hands-on experience in the following areas:
-
-1. **Natural Language Processing:** Preprocessing text, exploring language patterns and performing sentiment classification.
-
-2. **LLM Applications:** Identifying real-world problems that can be addressed using LLM-based solutions and designing AI-powered product concepts.
-
-3. **Transformer Architecture:** Understanding embeddings, positional encoding, masked self-attention, multi-head attention and language-model training.
-
-4. **LLM Fine-Tuning:** Applying quantization, LoRA and QLoRA to adapt pretrained language models for domain-specific tasks.
-
-5. **Retrieval-Augmented Generation:** Developing RAG pipelines using document ingestion, embeddings, vector databases, hybrid retrieval and reranking.
-
-6. **AI Agents:** Building agents that use tools, maintain persistent memory and interact with external services.
-
-7. **Model Evaluation:** Applying suitable evaluation metrics, comparing experimental configurations and identifying model limitations.
-
-8. **Responsible and Resource-Efficient AI:** Considering computational requirements, model efficiency, data quality and the limitations of generated outputs.
-
----
-
-## Development Environment
-
-Most practical implementations were developed using Python and Google Colab. Local development was also used for applications involving Ollama, ChromaDB, SQLite and Google Calendar integration.
-
-**Main development tools:**
-- Python 3.12
-- Google Colab
-- Visual Studio Code
-- Git and GitHub
-- Ollama
-
-Some experiments used Google Colab GPU acceleration, while selected LLM and agent applications were executed locally using Ollama.
+| Programming language | Python |
+| Development environments | Google Colab, local development environment |
+| Machine learning | Scikit-learn, PyTorch |
+| NLP and LLMs | Hugging Face Transformers, Datasets |
+| Fine-tuning | PEFT, LoRA, QLoRA, TRL, BitsAndBytes |
+| Retrieval and RAG | LangChain, ChromaDB, BM25, Cross-Encoder, RRF |
+| Local LLM execution | Ollama |
+| AI agents | LangChain tool calling |
+| Persistent storage | SQLite |
+| Application development | Streamlit |
+| External integrations | Google Calendar API, OAuth 2.0 |
+| Visualisation | Matplotlib |
+| Version control | Git and GitHub |
 
 ---
 
 ## Repository Structure
-
-The repository is organised into six folders, one for each practical lab sheet.
 
 ```text
 PUSL3205-LLM-Practical-Portfolio/
@@ -399,56 +235,53 @@ PUSL3205-LLM-Practical-Portfolio/
 ├── README.md
 │
 ├── Lab-01-Sentiment-Analysis/
-│   ├── README.md
-│   ├── sentiment_analysis.ipynb
-│   └── screenshots/
 │
-├── Lab-02-NextUp-AI/
-│   ├── README.md
-│   ├── activity-outcomes.pdf
-│   ├── resource-efficient-ai.pdf
-│   ├── discussion-summary.pdf
-│   └── mockups/
+├── Lab-02-AI in everyday challenges/
 │
-├── Lab-03-Tiny-Transformer/
-│   ├── README.md
-│   ├── Lab_Sheet_3_Tiny_Transformer.ipynb
-│   └── screenshots/
+├── Lab-03-Developing a Tiny Transformer Language Model/
 │
-├── Lab-04-QLoRA-Fine-Tuning/
-│   ├── README.md
-│   ├── Lab_Sheet_04.ipynb
-│   └── screenshots/
+├── Lab-04-Fine-Tuning an LLM using LoRA/
 │
-├── Lab-05-Hybrid-RAG/
-│   ├── README.md
-│   ├── app.py
-│   ├── ingest.py
-│   ├── rag_pipeline.py
-│   ├── hybrid_rag_pipeline.py
-│   ├── hybrid_retrieval.py
-│   ├── evaluate_retrieval.py
-│   ├── evaluate_answers.py
-│   ├── architecture.md
-│   └── requirements.txt
+├── Lab-05-RAG architecture/
 │
-└── Lab-06-AI-Agents/
-    ├── README.md
-    ├── calculator_agent.py
-    ├── memory_agent.py
-    ├── rag_agent.py
-    ├── calendar_agent.py
-    ├── calendar_ai_agent.py
-    └── requirements.txt
+└── Lab-06-Building a Tool-Using AI Agent with Ollama/
 ```
 
-
+Each lab folder contains its corresponding practical work, implementation files, notebooks, documentation, and supporting resources where applicable.
 
 ---
 
-## Acknowledgement
+## Learning Outcomes
 
-These practicals were completed as part of the PUSL 3205 – Large Language Models and Generative AI module assessment.
+Through these practical exercises, I gained experience in:
 
-The portfolio represents the practical implementation, experimentation and learning outcomes achieved across the six lab sheets.
+1. Applying traditional machine learning techniques to natural language processing tasks.
+2. Identifying real-world challenges and designing LLM-based solutions.
+3. Understanding and implementing transformer-based language models.
+4. Fine-tuning pre-trained LLMs using parameter-efficient techniques.
+5. Building RAG systems using dense retrieval, BM25, ranking fusion, and reranking.
+6. Evaluating retrieval systems using metrics such as Recall@K and Mean Reciprocal Rank.
+7. Developing AI agents with tool-calling capabilities and persistent memory.
+8. Integrating external APIs to support real-world automation.
+9. Analysing model performance, limitations, and trade-offs.
+10. Using Git and GitHub to organise and document practical projects.
+
+---
+
+## Notes
+
+- Practical implementations and evaluations are documented within their respective lab folders.
+- Reported results reflect the experiments conducted for each practical.
+- Some practicals are conceptual or experimental exercises rather than production-ready applications.
+- Results should be interpreted within the limitations of the datasets, models, and evaluation settings used.
+
+---
+
+## Author
+
+**BSc Data Science Student**
+
+PUSL 3205 – Large Language Models and Generative AI
+
+**GitHub:** [amashaE](https://github.com/amashaE)
 
