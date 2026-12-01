@@ -1,0 +1,6 @@
+credentials*.json
+token.json
+lab6_env/
+__pycache__/
+*.pyc
+*.db
